@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way-Ya-Go Commercial Real Estate Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .intro {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (min-width: 992px) {
+            .calculator-container {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+        
+        .calculator {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .calculator:hover {
+            transform: translateY(-5px);
+        }
+        
+        .calculator-1 {
+            border-top: 5px solid var(--success);
+        }
+        
+        .calculator-2 {
+            border-top: 5px solid var(--accent);
+        }
+        
+        .calculator-3 {
+            border-top: 5px solid var(--warning);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        
+        button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background: #d35400;
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .result h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .result p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .highlight {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .calculator {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Way-Ya-Go Commercial Real Estate Calculator</h1>
+            <h2>Analyze deals with confidence and precision</h2>
+        </header>
+        
+        <div class="intro">
+            <h2>Stop Guessing. Analyze Any Commercial Deal in Minutes</h2>
+            <p>This comprehensive toolkit gives you the power to analyze commercial real estate deals with confidence. Calculate profit spreads, evaluate key metrics, and uncover hidden value-add potential.</p>
+        </div>
+        
+        <div class="calculator-container">
+            <!-- Calculator 1: Deal Spread -->
+            <div class="calculator calculator-1">
+                <h3>Deal Spread Calculator</h3>
+                <p>Calculate your profit margin between acquisition and disposition.</p>
+                
+                <div class="form-group">
+                    <label for="sellerPrice">Seller's Price ($)</label>
+                    <input type="number" id="sellerPrice" placeholder="e.g., 700,000" value="700000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="buyerPrice">Buyer's Price ($)</label>
+                    <input type="number" id="buyerPrice" placeholder="e.g., 850,000" value="850000">
+                </div>
+                
+                <button onclick="calculateSpread()">Calculate Spread</button>
+                
+                <div class="result" id="spreadResult">
+                    <h4>Profit Analysis</h4>
+                    <p>Profit Amount: <span class="highlight" id="profitAmount">$150,000</span></p>
+                    <p>Profit Percentage: <span class="highlight" id="profitPercentage">21.43%</span></p>
+                </div>
+            </div>
+            
+            <!-- Calculator 2: Key Metrics -->
+            <div class="calculator calculator-2">
+                <h3>Key Metrics Calculator</h3>
+                <p>Evaluate the financial performance of income properties.</p>
+                
+                <div class="form-group">
+                    <label for="grossIncome">Gross Rental Income ($)</label>
+                    <input type="number" id="grossIncome" placeholder="e.g., 150,000" value="150000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="operatingExpenses">Operating Expenses ($)</label>
+                    <input type="number" id="operatingExpenses" placeholder="e.g., 45,000" value="45000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="purchasePrice">Purchase Price ($)</label>
+                    <input type="number" id="purchasePrice" placeholder="e.g., 1,200,000" value="1200000">
+                </div>
+                
+                <button onclick="calculateMetrics()">Calculate Metrics</button>
+                
+                <div class="result" id="metricsResult">
+                    <h4>Property Metrics</h4>
+                    <p>NOI: <span class="highlight" id="noiResult">$105,000</span></p>
+                    <p>Cap Rate: <span class="highlight" id="capRateResult">8.75%</span></p>
+                    <p>Cash on Cash: <span class="highlight" id="cocResult">19.17%</span></p>
+                </div>
+            </div>
+            
+            <!-- Calculator 3: Value Add -->
+            <div class="calculator calculator-3">
+                <h3>Value-Add Calculator</h3>
+                <p>Calculate the potential value creation from property improvements.</p>
+                
+                <div class="form-group">
+                    <label for="currentNOI">Current NOI ($)</label>
+                    <input type="number" id="currentNOI" placeholder="e.g., 100,000" value="100000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectedNOI">Projected NOI ($)</label>
+                    <input type="number" id="projectedNOI" placeholder="e.g., 120,000" value="120000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="capRate">Market Cap Rate (%)</label>
+                    <input type="number" id="capRate" placeholder="e.g., 7.5" value="7.5" step="0.1">
+                </div>
+                
+                <button onclick="calculateValueAdd()">Calculate Value-Add</button>
+                
+                <div class="result" id="valueAddResult">
+                    <h4>Value-Add Potential</h4>
+                    <p>Value Creation: <span class="highlight" id="valueCreation">$266,667</span></p>
+                    <p>New Property Value: <span class="highlight" id="newValue">$1,600,000</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>How to Use These Calculators</h3>
+            <ul>
+                <li><strong>Deal Spread Calculator:</strong> Enter the price you'll pay the seller and the price you'll charge the buyer to calculate your profit margin.</li>
+                <li><strong>Key Metrics Calculator:</strong> Input the property's income, expenses, and purchase price to evaluate its financial performance.</li>
+                <li><strong>Value-Add Calculator:</strong> Determine how much value renovations and improvements can create by projecting increased NOI.</li>
+            </ul>
+            <p>All calculations happen in your browser - your data never leaves your computer.</p>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Way-Ya-Go Commercial Real Estate Calculators. All rights reserved.</p>
+            <p>For educational purposes only. Consult with financial professionals before making investment decisions.</p>
+        </div>
+    </div>
+
+    <script>
+        // Format numbers as currency
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+        }
+        
+        // Calculate Deal Spread
+        function calculateSpread() {
+            const sellerPrice = parseFloat(document.getElementById('sellerPrice').value) || 0;
+            const buyerPrice = parseFloat(document.getElementById('buyerPrice').value) || 0;
+            
+            const profit = buyerPrice - sellerPrice;
+            const profitPercentage = sellerPrice > 0 ? (profit / sellerPrice) * 100 : 0;
+            
+            document.getElementById('profitAmount').textContent = formatCurrency(profit);
+            document.getElementById('profitPercentage').textContent = profitPercentage.toFixed(2) + '%';
+            document.getElementById('spreadResult').style.display = 'block';
+        }
+        
+        // Calculate Key Metrics
+        function calculateMetrics() {
+            const grossIncome = parseFloat(document.getElementById('grossIncome').value) || 0;
+            const operatingExpenses = parseFloat(document.getElementById('operatingExpenses').value) || 0;
+            const purchasePrice = parseFloat(document.getElementById('purchasePrice').value) || 0;
+            
+            const noi = grossIncome - operatingExpenses;
+            const capRate = purchasePrice > 0 ? (noi / purchasePrice) * 100 : 0;
+            
+            // Simplified cash on cash calculation (assuming 25% down payment)
+            const downPayment = purchasePrice * 0.25;
+            const cashFlow = noi - (purchasePrice * 0.75 * 0.06); // Simplified mortgage calculation
+            const cocReturn = downPayment > 0 ? (cashFlow / downPayment) * 100 : 0;
+            
+            document.getElementById('noiResult').textContent = formatCurrency(noi);
+            document.getElementById('capRateResult').textContent = capRate.toFixed(2) + '%';
+            document.getElementById('cocResult').textContent = cocReturn.toFixed(2) + '%';
+            document.getElementById('metricsResult').style.display = 'block';
+        }
+        
+        // Calculate Value-Add Potential
+        function calculateValueAdd() {
+            const currentNOI = parseFloat(document.getElementById('currentNOI').value) || 0;
+            const projectedNOI = parseFloat(document.getElementById('projectedNOI').value) || 0;
+            const capRate = parseFloat(document.getElementById('capRate').value) || 0;
+            
+            const currentValue = capRate > 0 ? currentNOI / (capRate / 100) : 0;
+            const newValue = capRate > 0 ? projectedNOI / (capRate / 100) : 0;
+            const valueCreation = newValue - currentValue;
+            
+            document.getElementById('valueCreation').textContent = formatCurrency(valueCreation);
+            document.getElementById('newValue').textContent = formatCurrency(newValue);
+            document.getElementById('valueAddResult').style.display = 'block';
+        }
+        
+        // Initialize with example calculations
+        window.onload = function() {
+            calculateSpread();
+            calculateMetrics();
+            calculateValueAdd();
+        };
+    </script>
+</body>
+</html>
